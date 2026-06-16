@@ -1,0 +1,223 @@
+/* =====================================================================
+   Evaluación 360° · Fundación Mariana de Jesús
+   Hoja de estilo corporativa — formal, sobria y responsiva.
+   ===================================================================== */
+
+:root {
+  /* Paleta corporativa */
+  --azul-fmdj:    #0b3d5c;   /* azul institucional profundo */
+  --azul-claro:   #1d6a96;
+  --acento:       #c8a24a;   /* dorado sobrio */
+  --fondo:        #f4f6f8;
+  --superficie:   #ffffff;
+  --texto:        #1f2a33;
+  --texto-suave:  #5a6b78;
+  --borde:        #d8e0e6;
+  --exito:        #1d7a4d;
+  --error:        #b3261e;
+
+  --radio: 10px;
+  --sombra: 0 2px 10px rgba(11, 61, 92, 0.08);
+  --max-ancho: 880px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.55;
+}
+
+/* ----------------------- Encabezado ----------------------- */
+.site-header {
+  background: linear-gradient(135deg, var(--azul-fmdj), var(--azul-claro));
+  color: #fff;
+  padding: 1.5rem 1rem;
+  box-shadow: var(--sombra);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--max-ancho);
+  margin: 0 auto;
+}
+.brand-mark {
+  flex: 0 0 auto;
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  background: var(--acento);
+  color: var(--azul-fmdj);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+.brand-text h1 { margin: 0; font-size: 1.45rem; font-weight: 700; }
+.brand-text p  { margin: 0.15rem 0 0; opacity: 0.9; font-size: 0.92rem; }
+
+/* ----------------------- Contenedor ----------------------- */
+.container {
+  max-width: var(--max-ancho);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* ----------------------- Tarjetas ------------------------- */
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+fieldset.card { min-width: 0; }
+
+.intro p { margin: 0 0 0.75rem; color: var(--texto-suave); }
+.intro p:last-child { margin-bottom: 0; }
+
+legend {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--azul-fmdj);
+  padding: 0 0.5rem 0 0;
+}
+.legend-note { font-weight: 400; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* ----------------------- Escala (pills) ------------------- */
+.scale-help { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: #fff;
+}
+.pill-a { background: #1d7a4d; }
+.pill-b { background: #3a8fb7; }
+.pill-c { background: #c8a24a; }
+.pill-d { background: #d98232; }
+.pill-n { background: #8a97a1; }
+
+/* ----------------------- Formularios ---------------------- */
+label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 1rem; }
+label small { display: block; font-weight: 400; color: var(--texto-suave); margin-top: 0.25rem; }
+label.full { width: 100%; }
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(29, 106, 150, 0.15);
+}
+textarea { resize: vertical; }
+
+.grid { display: grid; gap: 0 1.25rem; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+
+/* Aviso de nivel de gestión detectado automáticamente */
+.nivel-info {
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: #eef4f8;
+  border-left: 4px solid var(--azul-claro);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--azul-fmdj);
+}
+
+/* ----------------------- Bloque de competencia ------------ */
+.competencia {
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul-claro);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  background: #fbfcfd;
+}
+.competencia h3 { margin: 0 0 0.25rem; font-size: 1rem; color: var(--azul-fmdj); }
+.competencia .definicion { margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--texto-suave); }
+
+/* Opciones de grado (radios tipo botón) */
+.grados { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.grados input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.grados label {
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--texto-suave);
+  user-select: none;
+  transition: all 0.12s;
+}
+.grados label:hover { border-color: var(--azul-claro); }
+.grados input[type="radio"]:checked + label {
+  background: var(--azul-fmdj);
+  border-color: var(--azul-fmdj);
+  color: #fff;
+}
+.grados input[type="radio"]:focus-visible + label {
+  box-shadow: 0 0 0 3px rgba(29, 106, 150, 0.25);
+}
+
+/* Frecuencia + comentario */
+.competencia .extra { display: grid; grid-template-columns: 220px 1fr; gap: 0.75rem; align-items: end; }
+.competencia .extra label { margin: 0; font-size: 0.82rem; font-weight: 600; }
+
+/* ----------------------- Acciones ------------------------- */
+.actions { text-align: center; margin-top: 0.5rem; }
+button#btn-enviar {
+  background: var(--azul-fmdj);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: background 0.15s, transform 0.05s;
+}
+button#btn-enviar:hover { background: var(--azul-claro); }
+button#btn-enviar:active { transform: translateY(1px); }
+button#btn-enviar:disabled { background: #9aa7b1; cursor: not-allowed; }
+
+.status { margin-top: 1rem; font-weight: 600; min-height: 1.4rem; }
+.status.ok    { color: var(--exito); }
+.status.err   { color: var(--error); }
+.status.info  { color: var(--azul-claro); }
+
+/* ----------------------- Pie ------------------------------ */
+.site-footer { text-align: center; color: var(--texto-suave); font-size: 0.82rem; margin-top: 1.5rem; }
+
+/* ----------------------- Responsivo ----------------------- */
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .competencia .extra { grid-template-columns: 1fr; }
+  .brand-text h1 { font-size: 1.2rem; }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluación 360° · Fundación Mariana de Jesús</title>
+  <meta name="description" content="Sistema de Evaluación 360° por Competencias — Fundación Mariana de Jesús (FMDJ)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====================== ENCABEZADO CORPORATIVO ====================== -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">FMDJ</div>
+      <div class="brand-text">
+        <h1>Evaluación de Desempeño 360°</h1>
+        <p>Fundación Mariana de Jesús · Gestión por Competencias</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mensaje introductorio -->
+    <section class="intro card">
+      <p>
+        Este formulario forma parte del proceso de <strong>Evaluación 360°</strong> de la FMDJ,
+        fundamentado en el <em>Diccionario de Competencias institucional</em>. Su retroalimentación
+        es <strong>confidencial</strong> y tiene un propósito de <strong>desarrollo</strong>, no punitivo.
+        Evalúe cada competencia con honestidad según los comportamientos que ha observado.
+      </p>
+      <p class="scale-help">
+        <strong>Escala de calificación:</strong>
+        <span class="pill pill-a">A · Excepcional (100%)</span>
+        <span class="pill pill-b">B · Superior (75%)</span>
+        <span class="pill pill-c">C · Sólido (50%)</span>
+        <span class="pill pill-d">D · Mínimo de suficiencia (25%)</span>
+        <span class="pill pill-n">No desarrollada (0%)</span>
+      </p>
+    </section>
+
+    <!-- ====================== FORMULARIO ====================== -->
+    <form id="form-evaluacion" novalidate>
+
+      <!-- BLOQUE 1: Datos del proceso -->
+      <fieldset class="card">
+        <legend>1 · Datos del proceso</legend>
+        <div class="grid grid-2">
+          <label>Período de evaluación
+            <input type="text" name="periodo" placeholder="Ej. Enero–Diciembre 2026" required />
+          </label>
+          <label>Fecha de la evaluación
+            <input type="date" name="fecha_evaluacion" required />
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- BLOQUE 2: Datos del evaluado -->
+      <fieldset class="card">
+        <legend>2 · Datos de la persona evaluada</legend>
+        <div class="grid grid-2">
+          <label>Apellidos y nombres
+            <input type="text" name="evaluado_nombre" required />
+          </label>
+          <label>Cargo / Puesto evaluado
+            <select name="evaluado_cargo" id="cargo-select" required>
+              <option value="" selected disabled>— Seleccione el cargo —</option>
+              <!-- Opciones generadas automáticamente desde el catálogo (ver app.js) -->
+            </select>
+            <small>Al elegir el cargo, el nivel y las competencias se cargan automáticamente.</small>
+          </label>
+          <label>Área o departamento
+            <input type="text" name="evaluado_area" required />
+          </label>
+          <label>Cédula / Nº de legajo
+            <input type="text" name="evaluado_id" />
+          </label>
+        </div>
+
+        <!-- Datos adicionales cuando el cargo NO está en el catálogo ("Otro cargo…") -->
+        <div id="otro-cargo-wrap" class="grid grid-2" hidden>
+          <label>Nombre del nuevo cargo
+            <input type="text" name="evaluado_cargo_otro" id="cargo-otro-nombre" />
+          </label>
+          <label>Nivel de gestión del nuevo cargo
+            <select name="evaluado_nivel_manual" id="nivel-manual">
+              <option value="" selected disabled>— Seleccione el nivel —</option>
+              <option value="directivo">Personal Directivo</option>
+              <option value="mandos_medios">Mandos Medios</option>
+              <option value="operativo">Personal Operativo</option>
+              <option value="servicios_generales">Personal de Servicios Generales</option>
+              <option value="servicios_salud">Personal de Servicios de Salud</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Nivel detectado automáticamente (solo informativo) -->
+        <p id="nivel-detectado" class="nivel-info" hidden></p>
+      </fieldset>
+
+      <!-- BLOQUE 3: Datos del evaluador -->
+      <fieldset class="card">
+        <legend>3 · Datos de quien evalúa</legend>
+        <div class="grid grid-2">
+          <label>Apellidos y nombres
+            <input type="text" name="evaluador_nombre" required />
+          </label>
+          <label>Cargo / Puesto
+            <input type="text" name="evaluador_cargo" />
+          </label>
+          <label>Área o departamento
+            <input type="text" name="evaluador_area" />
+          </label>
+          <label>Relación con la persona evaluada (perspectiva 360°)
+            <select name="evaluador_relacion" required>
+              <option value="" selected disabled>— Seleccione —</option>
+              <option value="autoevaluacion">Autoevaluación (yo mismo/a)</option>
+              <option value="jefe">Jefe / Superior directo</option>
+              <option value="par">Par / Compañero del mismo nivel</option>
+              <option value="colaborador">Colaborador / Subordinado</option>
+              <option value="cliente">Cliente interno / Beneficiario</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- BLOQUE 4: Competencias Cardinales (renderizado por JS) -->
+      <fieldset class="card">
+        <legend>4 · Competencias Cardinales <span class="legend-note">(aplican a todo el personal FMDJ)</span></legend>
+        <div id="competencias-cardinales" class="competencias-wrap"></div>
+      </fieldset>
+
+      <!-- BLOQUE 5: Competencias Específicas por nivel (renderizado dinámico por JS) -->
+      <fieldset class="card" id="bloque-especificas" hidden>
+        <legend>5 · Competencias específicas del nivel <span id="nivel-label" class="legend-note"></span></legend>
+        <div id="competencias-especificas" class="competencias-wrap"></div>
+      </fieldset>
+
+      <!-- BLOQUE 6: Retroalimentación cualitativa -->
+      <fieldset class="card">
+        <legend>6 · Retroalimentación abierta</legend>
+        <label class="full">Principales fortalezas observadas
+          <textarea name="fortalezas" rows="3" placeholder="Describa comportamientos concretos…"></textarea>
+        </label>
+        <label class="full">Áreas de mejora y recomendaciones de desarrollo
+          <textarea name="mejoras" rows="3" placeholder="Sugerencias orientadas al crecimiento…"></textarea>
+        </label>
+      </fieldset>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button type="submit" id="btn-enviar">Enviar evaluación</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <footer class="site-footer">
+      <p>© <span id="anio"></span> Fundación Mariana de Jesús · Talento Humano. Información estrictamente confidencial.</p>
+    </footer>
+  </main>
+
+  <!-- Lógica de la aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>
